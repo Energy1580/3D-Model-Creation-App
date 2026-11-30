@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <title>User Friendly 3D Model Creation</title>
-  <script type="module" crossorigin src="./assets/index-DowlY7GX.js"></script>
+  <script type="module" crossorigin src="./assets/index-BhSUjYDy.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/engine-_et69iM7.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-CkfhKnTm.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-8mQhTolr.css">
 </head>
 <body>
   <div id="viewport"></div>
@@ -16,7 +16,9 @@
 
   <header class="topbar">
     <div class="tools" id="tools">
+      <button class="tb" data-act="home" title="Home (all projects)"><i data-icon="home"></i></button>
       <button class="tb" data-act="menu" title="Menu"><i data-icon="menu"></i></button>
+      <input class="projname" id="projName" maxlength="60" title="Rename project" aria-label="Project name">
       <span class="sep"></span>
       <button class="tb" data-act="undo" title="Undo (Ctrl+Z)"><i data-icon="undo"></i></button>
       <button class="tb" data-act="redo" title="Redo (Ctrl+Y)"><i data-icon="redo"></i></button>
@@ -72,10 +74,11 @@
   </div>
 
   <div class="popover hidden" id="menuPop">
-    <button data-menu="new"><i data-icon="file"></i>New design</button>
+    <button data-menu="home"><i data-icon="home"></i>All projects</button>
+    <button data-menu="new"><i data-icon="file"></i>New project</button>
     <button data-menu="import"><i data-icon="upload"></i>Import 3D file</button>
-    <button data-menu="save"><i data-icon="save"></i>Save project file</button>
-    <button data-menu="open"><i data-icon="folder"></i>Open project file</button>
+    <button data-menu="save"><i data-icon="save"></i>Save a copy to file</button>
+    <button data-menu="open"><i data-icon="folder"></i>Import project file</button>
     <button data-menu="updates" id="updatesItem" class="hidden"><i data-icon="download"></i>Updates</button>
     <button data-menu="desktop" id="desktopItem"><i data-icon="download"></i>Get the Windows app</button>
     <button data-menu="help"><i data-icon="help"></i>Controls</button>
