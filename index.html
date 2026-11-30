@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <title>User Friendly 3D Model Creation</title>
-  <script type="module" crossorigin src="./assets/index-uHFJswTm.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/engine-DEiKep7b.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-Dl7TjMJk.css">
+  <script type="module" crossorigin src="./assets/index-DMTlUYcP.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/engine-Dcy0ustH.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-CN_Mptzz.css">
 </head>
 <body>
   <div id="viewport"></div>
@@ -73,10 +73,12 @@
     <button data-view="fit" title="Zoom to fit"><i data-icon="fit"></i></button>
     <button data-view="top" title="Top view"><i data-icon="top"></i></button>
     <button data-view="front" title="Front view"><i data-icon="front"></i></button>
+    <button data-view="scene" title="Scene and lighting"><i data-icon="sun"></i></button>
     <button data-view="in" title="Zoom in"><i data-icon="plus"></i></button>
     <button data-view="out" title="Zoom out"><i data-icon="minus"></i></button>
   </div>
 
+  <div class="popover scene-pop hidden" id="scenePop"><h4>Scene</h4><div class="scene-grid"></div></div>
   <div class="popover hidden" id="menuPop">
     <button data-menu="home"><i data-icon="home"></i>All projects</button>
     <button data-menu="new"><i data-icon="file"></i>New project</button>
