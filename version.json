@@ -1,0 +1,26 @@
+{
+ "version": "1.0.0",
+ "date": "2026-11-30T09:55:24.824Z",
+ "files": {
+  "assets/engine-_et69iM7.js": {
+   "sha256": "7b3d47a031abb3951d9884ac4855090b737148d73d6a1c94466a6ba633cdd65e",
+   "size": 916124
+  },
+  "assets/index-CkfhKnTm.css": {
+   "sha256": "857603def94bc348d3f6f0b7da67b184b4cbec8bc8dedb22c85c3c5fafde66a9",
+   "size": 15551
+  },
+  "assets/index-xqxbJxZg.js": {
+   "sha256": "21bfd32ed63bb0f755447d067580b49329fe68024957dd49dc48692e3cb3b58f",
+   "size": 67648
+  },
+  "font.json": {
+   "sha256": "bd68159ee0b8d10fe24b9daa2e32f19686f9d8269a79dc8d44203a66298bfa2f",
+   "size": 61632
+  },
+  "index.html": {
+   "sha256": "1a13f3bf5b2e16f2497a49a4a62bc5933cd7677e589999bccc6118e2a0df5fd4",
+   "size": 5250
+  }
+ }
+}

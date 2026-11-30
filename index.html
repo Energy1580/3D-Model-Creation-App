@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>User Friendly 3D Model Creation</title>
+  <script type="module" crossorigin src="./assets/index-xqxbJxZg.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/engine-_et69iM7.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-CkfhKnTm.css">
+</head>
+<body>
+  <div id="viewport"></div>
+  <div id="dimLabel" class="dim-label hidden"></div>
+  <div id="emptyHint" class="empty-hint hidden"></div>
+  <div id="fps" class="fps" title="Frames per second (higher is smoother). Idle means nothing is moving, so the app is resting.">– FPS</div>
+
+  <header class="topbar">
+    <div class="tools" id="tools">
+      <button class="tb" data-act="menu" title="Menu"><i data-icon="menu"></i></button>
+      <span class="sep"></span>
+      <button class="tb" data-act="undo" title="Undo (Ctrl+Z)"><i data-icon="undo"></i></button>
+      <button class="tb" data-act="redo" title="Redo (Ctrl+Y)"><i data-icon="redo"></i></button>
+      <span class="sep"></span>
+      <div class="seg" id="modeSeg">
+        <button data-mode="translate" title="Move (1)" class="on"><i data-icon="move"></i><span>Move</span></button>
+        <button data-mode="rotate" title="Rotate (2)"><i data-icon="rotate"></i><span>Rotate</span></button>
+        <button data-mode="scale" title="Resize (3)"><i data-icon="scale"></i><span>Size</span></button>
+      </div>
+      <span class="sep"></span>
+      <button class="tb" data-act="group" title="Group (Ctrl+G)"><i data-icon="group"></i><span>Group</span></button>
+      <button class="tb" data-act="ungroup" title="Ungroup / unmerge (Ctrl+Shift+G)"><i data-icon="ungroup"></i><span>Ungroup</span></button>
+      <button class="tb" data-act="merge" title="Merge into one solid and cut holes (Ctrl+M)"><i data-icon="merge"></i><span>Merge</span></button>
+      <span class="sep"></span>
+      <button class="tb" data-act="duplicate" title="Duplicate (Ctrl+D)"><i data-icon="copy"></i></button>
+      <button class="tb" data-act="mirror" title="Mirror"><i data-icon="mirror"></i></button>
+      <button class="tb" data-act="delete" title="Delete (Del)"><i data-icon="trash"></i></button>
+      <span class="sep"></span>
+      <button class="tb" data-act="explorer" id="explorerBtn" title="Explorer"><i data-icon="tree"></i><span>Explorer</span></button>
+      <button class="tb" data-act="multi" id="multiBtn" title="Select several"><i data-icon="multi"></i><span>Multi</span></button>
+      <label class="snap" title="Snap grid">
+        <i data-icon="magnet"></i>
+        <select id="snapSel">
+          <option value="0">Off</option>
+          <option value="0.1">0.1 mm</option>
+          <option value="0.5">0.5 mm</option>
+          <option value="1" selected>1 mm</option>
+          <option value="2">2 mm</option>
+          <option value="5">5 mm</option>
+          <option value="10">10 mm</option>
+        </select>
+      </label>
+    </div>
+    <button class="tb primary" data-act="export"><i data-icon="download"></i><span>Export</span></button>
+  </header>
+
+  <aside class="side" id="side">
+    <div class="tabs"><button data-tab="shapes" class="on">Shapes</button><button data-tab="explorer">Explorer</button></div>
+    <div class="palette" id="palette"></div>
+    <div class="tree hidden" id="explorer"></div>
+  </aside>
+  <div id="dimTags"></div>
+
+  <section class="inspector hidden" id="inspector"></section>
+
+  <div class="viewbar">
+    <button data-view="home" title="Home view"><i data-icon="home"></i></button>
+    <button data-view="fit" title="Zoom to fit"><i data-icon="fit"></i></button>
+    <button data-view="top" title="Top view"><i data-icon="top"></i></button>
+    <button data-view="front" title="Front view"><i data-icon="front"></i></button>
+    <button data-view="in" title="Zoom in"><i data-icon="plus"></i></button>
+    <button data-view="out" title="Zoom out"><i data-icon="minus"></i></button>
+  </div>
+
+  <div class="popover hidden" id="menuPop">
+    <button data-menu="new"><i data-icon="file"></i>New design</button>
+    <button data-menu="import"><i data-icon="upload"></i>Import 3D file</button>
+    <button data-menu="save"><i data-icon="save"></i>Save project file</button>
+    <button data-menu="open"><i data-icon="folder"></i>Open project file</button>
+    <button data-menu="updates" id="updatesItem" class="hidden"><i data-icon="download"></i>Updates</button>
+    <button data-menu="desktop" id="desktopItem"><i data-icon="download"></i>Get the Windows app</button>
+    <button data-menu="help"><i data-icon="help"></i>Controls</button>
+  </div>
+
+  <div class="popover hidden" id="mirrorPop">
+    <button data-mirror="0">Left ↔ Right</button>
+    <button data-mirror="2">Front ↔ Back</button>
+    <button data-mirror="1">Up ↕ Down</button>
+  </div>
+
+  <div class="modal hidden" id="modal"><div class="card" id="modalCard"></div></div>
+  <div class="toast hidden" id="toast"></div>
+
+  <input type="file" id="importInput" accept=".stl,.obj,.glb,.gltf,.ply,.3mf" hidden />
+  <input type="file" id="openInput" accept=".json,.3dproj" hidden />
+
+</body>
+</html>
