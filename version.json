@@ -1,6 +1,6 @@
 {
- "version": "1.0.11",
- "date": "2026-11-30T11:21:01.464Z",
+ "version": "1.0.12",
+ "date": "2026-11-30T11:23:35.880Z",
  "files": {
   "assets/__vite-browser-external-BtQTJ51O.js": {
    "sha256": "61962c8d2c74650d620d3ac34aa44dcca98cf3af83898e106ed8aad41f1cf70b",
@@ -10,9 +10,9 @@
    "sha256": "f4391ffe35f9e4e094b2c4f23621f35ff67de566c5fa08a81fc7231d4edc43f9",
    "size": 968653
   },
-  "assets/index-D9VSUf3z.js": {
-   "sha256": "59ca7d0755ded69832b9a329c7373eb9fcf960c5d1100eb59124001b655e1471",
-   "size": 155141
+  "assets/index-DdTlXGV7.js": {
+   "sha256": "a2c67febadb13d7e9edbd1aa03df332c78f7b9dd95af4ffebb6be3fd35ff2021",
+   "size": 155504
   },
   "assets/index-h24kWoa2.css": {
    "sha256": "6eac6f1254a0cbdce5139a9799880a44d0778eabf6debd1b0d51aa1849639a44",
@@ -31,7 +31,7 @@
    "size": 61632
   },
   "index.html": {
-   "sha256": "17fb3999755d55b9872adaaf1664ceb80fc6730e1381eefce0d4e125d61ca47f",
+   "sha256": "d4312676faba856ca19d70c9ff6c2149bd11716b41925c2afc9971930da09af4",
    "size": 6313
   }
  }
