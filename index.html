@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <title>User Friendly 3D Model Creation</title>
-  <script type="module" crossorigin src="./assets/index-BhSUjYDy.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/engine-_et69iM7.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-8mQhTolr.css">
+  <script type="module" crossorigin src="./assets/index-uHFJswTm.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/engine-DEiKep7b.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-Dl7TjMJk.css">
 </head>
 <body>
   <div id="viewport"></div>
@@ -30,8 +30,8 @@
       </div>
       <span class="sep"></span>
       <button class="tb" data-act="group" title="Group (Ctrl+G)"><i data-icon="group"></i><span>Group</span></button>
-      <button class="tb" data-act="ungroup" title="Ungroup / unmerge (Ctrl+Shift+G)"><i data-icon="ungroup"></i><span>Ungroup</span></button>
-      <button class="tb" data-act="merge" title="Merge into one solid and cut holes (Ctrl+M)"><i data-icon="merge"></i><span>Merge</span></button>
+      <button class="tb" data-act="ungroup" title="Ungroup (Ctrl+Shift+G) / unmerge (Ctrl+N)"><i data-icon="ungroup"></i><span>Ungroup</span></button>
+      <button class="tb" data-act="merge" title="Merge into one solid and cut holes (Ctrl+U)"><i data-icon="merge"></i><span>Merge</span></button>
       <span class="sep"></span>
       <button class="tb" data-act="duplicate" title="Duplicate (Ctrl+D)"><i data-icon="copy"></i></button>
       <button class="tb" data-act="mirror" title="Mirror"><i data-icon="mirror"></i></button>
@@ -64,6 +64,10 @@
 
   <section class="inspector hidden" id="inspector"></section>
 
+  <div class="viewcube-wrap">
+    <div class="viewcube" id="viewCube" title="Click a side to look from there. Drag to turn the view."><div class="vc-cube"></div></div>
+    <div class="dim-toggle" id="dimToggle"><button data-dim="3d" class="on">3D</button><button data-dim="2d">2D</button></div>
+  </div>
   <div class="viewbar">
     <button data-view="home" title="Home view"><i data-icon="home"></i></button>
     <button data-view="fit" title="Zoom to fit"><i data-icon="fit"></i></button>
