@@ -1,25 +1,25 @@
 {
- "version": "1.0.4",
- "date": "2026-11-30T10:41:51.687Z",
+ "version": "1.0.5",
+ "date": "2026-11-30T10:44:42.798Z",
  "files": {
   "assets/engine-Dcy0ustH.js": {
    "sha256": "225e02bb0e11d0c3265df4366f2822abb039d88587bd7fc5f08f15638052961a",
    "size": 920694
   },
-  "assets/index-CN_Mptzz.css": {
-   "sha256": "88b20a341a547dd6c9d89100da9046e9a09673834d69927eb106991723650bd9",
-   "size": 33263
+  "assets/index-BY-MIJeB.css": {
+   "sha256": "72f801c076fef7a9351f2db9bccbdd9917c156b838df17003b6b49aa10563f8e",
+   "size": 33332
   },
-  "assets/index-DMTlUYcP.js": {
-   "sha256": "8fa5801215ef29c2b0d65664bb115fff41a61eb8d87ac2d0d421ce011816311a",
-   "size": 114360
+  "assets/index-CyNu4zZb.js": {
+   "sha256": "3da3357393b73e36f6e51a9e7892eb3aa2c3129623520c06838cbaeb5945095d",
+   "size": 114852
   },
   "font.json": {
    "sha256": "bd68159ee0b8d10fe24b9daa2e32f19686f9d8269a79dc8d44203a66298bfa2f",
    "size": 61632
   },
   "index.html": {
-   "sha256": "9a1b36337be38872c608472104edd4169fda3ea770c3361c495078e49934cb30",
+   "sha256": "bdfc7bc1c1173a5973072a8cd21ed8ec93296fbf5b895c74acbb2ad4c77894c1",
    "size": 6050
   }
  }
