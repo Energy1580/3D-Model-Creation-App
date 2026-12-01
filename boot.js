@@ -11,7 +11,7 @@
           var started = false;
           function start() {
             if (started) return; started = true;
-            boot.classList.remove('hold');
+            boot.classList.remove('bhold');
             var t0 = Date.now(), animDone = false;
             var bar = boot.querySelector('.bar i');
             bar.addEventListener('animationend', function () { animDone = true; });
@@ -22,7 +22,7 @@
             })();
           }
           if (window.desktop) {
-            boot.classList.add('hold');
+            boot.classList.add('bhold');
             (function wait(n) {
               if (document.hasFocus() || n > 120) start(); // shown and focused (or after 6 s, start anyway)
               else setTimeout(function () { wait(n + 1); }, 50);
