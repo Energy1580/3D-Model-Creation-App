@@ -1,6 +1,6 @@
 {
- "version": "1.0.36",
- "date": "2026-12-01T10:45:32.445Z",
+ "version": "1.0.37",
+ "date": "2026-12-01T10:50:20.191Z",
  "files": {
   "assets/__vite-browser-external-BtQTJ51O.js": {
    "sha256": "61962c8d2c74650d620d3ac34aa44dcca98cf3af83898e106ed8aad41f1cf70b",
@@ -10,13 +10,13 @@
    "sha256": "baaf2ba1dbd05e56eca13d966d520c5ad5f50bb5698559fa6cc62eed95bfffad",
    "size": 986343
   },
-  "assets/index-Cr8ISA7E.css": {
-   "sha256": "f53c73df48c5ed0ddb085cb05a8140e8854e552d4451718727015b12486b77b6",
-   "size": 48051
+  "assets/index-C-jA3bQm.js": {
+   "sha256": "c21e97153b15ac36ebc46a0e5b121385e7bb949ef2f4fd5c19c5e880900245ce",
+   "size": 205270
   },
-  "assets/index-hNSxGBbA.js": {
-   "sha256": "8fabc05493dbb32e45e67d666127b352c1664cd076b1a783759604d3acdc9305",
-   "size": 200874
+  "assets/index-CF1yawMX.css": {
+   "sha256": "21c1c5cb15b389e8e7870aeb3684298b34095e4454fc7064ae1fc6dfb54cb5d8",
+   "size": 49852
   },
   "assets/manifold-B_yLhOkb.wasm": {
    "sha256": "b172438703ef72dea983481a9a0328d43a9f09e224f6ab093e7bbc99f4372314",
@@ -31,8 +31,8 @@
    "size": 61632
   },
   "index.html": {
-   "sha256": "927cd7b955b295300f0dca154531c13aeac7676dde3bd666843158b09b47a744",
-   "size": 10253
+   "sha256": "902a3313306f82deb48981dc2623c7627caf5ce777ef9a1384c160f3596f744e",
+   "size": 10250
   }
  }
 }
