@@ -1,6 +1,6 @@
 {
- "version": "1.0.26",
- "date": "2026-12-01T09:52:05.957Z",
+ "version": "1.0.27",
+ "date": "2026-12-01T09:54:44.746Z",
  "files": {
   "assets/__vite-browser-external-BtQTJ51O.js": {
    "sha256": "61962c8d2c74650d620d3ac34aa44dcca98cf3af83898e106ed8aad41f1cf70b",
@@ -10,12 +10,12 @@
    "sha256": "baaf2ba1dbd05e56eca13d966d520c5ad5f50bb5698559fa6cc62eed95bfffad",
    "size": 986343
   },
-  "assets/index-Cxk75jZT.css": {
-   "sha256": "e5c7bb396a33a2fc90d3000550322f92e47005bb42ce3f2756891669739996fa",
-   "size": 42518
+  "assets/index-CRnb3aJk.css": {
+   "sha256": "4ce311de97efc6226690af7d3e9673073de0cea17f3be8b99b944090ef055666",
+   "size": 42853
   },
-  "assets/index-DNZo2UVN.js": {
-   "sha256": "f2d7efdb1af2d637aae2fca2f52908abe611679a4fa17573b816268a45117663",
+  "assets/index-VvNmwPzC.js": {
+   "sha256": "ca76841d948c77106b5935c0efc07f1256cbf632df76fb53b54227a8a1bc98e3",
    "size": 185630
   },
   "assets/manifold-B_yLhOkb.wasm": {
@@ -31,7 +31,7 @@
    "size": 61632
   },
   "index.html": {
-   "sha256": "e93d44ad0305ba245721aded3800f55b8f6113bc2f49c689643529c1323f46f5",
+   "sha256": "77efd8c05afb66db457c544a5f83b7ec02707e845b9bef7390b9860e6553d687",
    "size": 6264
   }
  }
