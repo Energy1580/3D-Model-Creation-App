@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <link rel="icon" type="image/png" href="favicon.png" />
   <title>User Friendly 3D Model Creation</title>
-  <script type="module" crossorigin src="./assets/index-Dyr0mHd_.js"></script>
+  <script type="module" crossorigin src="./assets/index-BCrfR3Lp.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-BLXQ4ufn.js">
-  <link rel="modulepreload" crossorigin href="./assets/engine-CKN3PQRd.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-C-eOmrhX.css">
+  <link rel="modulepreload" crossorigin href="./assets/engine-Bqw3W32X.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-icJzX_V3.css">
 </head>
 <body>
   <div id="boot" aria-label="Loading">
@@ -32,86 +32,137 @@
     </div>
     <script src="boot.js"></script>
   </div>
-  <div id="viewport"></div>
-  <div id="dimLabel" class="dim-label hidden"></div>
-  <div id="fps" class="fps" title="Frames per second (higher is smoother). Idle means nothing is moving, so the app is resting.">– FPS</div>
-
-  <header class="topbar">
-    <div class="tools" id="tools">
-      <button class="tb" data-act="home" title="Home (all projects)"><i data-icon="home"></i></button>
-      <button class="tb" data-act="menu" title="Menu"><i data-icon="menu"></i></button>
-      <input class="projname" id="projName" maxlength="60" title="Rename project" aria-label="Project name">
-      <span class="sep model-only"></span>
-      <button class="tb model-only" data-act="undo" title="Undo (Ctrl+Z)"><i data-icon="undo"></i></button>
-      <button class="tb model-only" data-act="redo" title="Redo (Ctrl+Y)"><i data-icon="redo"></i></button>
-      <span class="sep model-only"></span>
-      <div class="seg model-only" id="modeSeg">
-        <button data-mode="translate" title="Move (1)" class="on"><i data-icon="move"></i><span>Move</span></button>
-        <button data-mode="rotate" title="Rotate (2)"><i data-icon="rotate"></i><span>Rotate</span></button>
-        <button data-mode="scale" title="Resize (3)"><i data-icon="scale"></i><span>Size</span></button>
+  <div id="appShell" class="app-shell">
+    <header class="app-header" id="appHeader">
+      <div class="hdr-left">
+        <button class="tb" data-act="home" title="Home (all projects)" aria-label="Home"><i data-icon="home"></i></button>
+        <button class="tb" data-act="menu" title="Menu" aria-label="Menu"><i data-icon="menu"></i></button>
+        <input class="projname" id="projName" maxlength="60" title="Rename project" aria-label="Project name">
+        <div class="save-status" id="saveStatus" role="status" aria-live="polite"></div>
       </div>
-      <span class="sep model-only"></span>
-      <button class="tb model-only" data-act="group" title="Group (Ctrl+G)"><i data-icon="group"></i><span>Group</span></button>
-      <button class="tb model-only" data-act="ungroup" title="Ungroup (Ctrl+Shift+G) / unmerge (Ctrl+N)"><i data-icon="ungroup"></i><span>Ungroup</span></button>
-      <button class="tb model-only" data-act="merge" title="Merge into one solid and cut holes (Ctrl+U)"><i data-icon="merge"></i><span>Merge</span></button>
-      <span class="sep model-only"></span>
-      <button class="tb model-only" data-act="duplicate" title="Duplicate (Ctrl+Shift+D)"><i data-icon="copy"></i></button>
-      <button class="tb model-only" data-act="mirror" title="Mirror"><i data-icon="mirror"></i></button>
-      <button class="tb model-only" data-act="delete" title="Delete (Del)"><i data-icon="trash"></i></button>
-      <span class="sep model-only"></span>
-      <button class="tb model-only" data-act="explorer" id="explorerBtn" title="Explorer"><i data-icon="tree"></i><span>Explorer</span></button>
-      <button class="tb model-only" data-act="multi" id="multiBtn" title="Select several"><i data-icon="multi"></i><span>Multi</span></button>
-      <label class="snap model-only" title="Snap grid">
-        <i data-icon="magnet"></i>
-        <select id="snapSel">
-          <option value="0">Off</option>
-          <option value="0.1">0.1 mm</option>
-          <option value="0.5">0.5 mm</option>
-          <option value="1" selected>1 mm</option>
-          <option value="2">2 mm</option>
-          <option value="5">5 mm</option>
-          <option value="10">10 mm</option>
-        </select>
-      </label>
-      <span class="sep slice-only"></span>
-      <button class="tb slice-only" data-sact="drop" title="Drop model onto the build plate"><i data-icon="floor"></i><span>Drop to plate</span></button>
-      <button class="tb slice-only" data-sact="center" title="Center model on the build plate"><i data-icon="fit"></i><span>Center</span></button>
-      <button class="tb slice-only" data-sact="togglePanel" id="slicerPanelToggle" title="Show or hide print settings"><i data-icon="gear"></i><span>Settings</span></button>
+      <div class="ws-tabs" id="wsTabs" role="tablist" aria-label="Workspace">
+        <button data-ws="model" class="on" role="tab" aria-selected="true"><i data-icon="cube"></i><span>Modeling</span></button>
+        <button data-ws="slice" role="tab" aria-selected="false"><i data-icon="layers"></i><span>Slicer</span></button>
+      </div>
+      <div class="hdr-right">
+        <button class="tb primary model-only" data-act="export" aria-label="Export model"><i data-icon="download"></i><span>Export</span></button>
+        <button class="tb primary slice-only" id="topGcodeBtn" data-sact="save" aria-label="Save G-code"><i data-icon="download"></i><span>Save G-code</span></button>
+      </div>
+    </header>
+
+    <div class="tool-row" id="toolRow" role="toolbar" aria-label="Editor tools">
+      <div class="tools" id="tools">
+        <div class="tgroup model-only">
+          <button class="tb" data-act="undo" title="Undo (Ctrl+Z)" aria-label="Undo"><i data-icon="undo"></i></button>
+          <button class="tb" data-act="redo" title="Redo (Ctrl+Y)" aria-label="Redo"><i data-icon="redo"></i></button>
+        </div>
+        <span class="sep model-only"></span>
+        <div class="seg model-only" id="modeSeg" role="group" aria-label="Transform mode">
+          <button data-mode="translate" title="Move (1)" class="on" aria-pressed="true"><i data-icon="move"></i><span>Move</span></button>
+          <button data-mode="rotate" title="Rotate (2)" aria-pressed="false"><i data-icon="rotate"></i><span>Rotate</span></button>
+          <button data-mode="scale" title="Resize (3)" aria-pressed="false"><i data-icon="scale"></i><span>Size</span></button>
+        </div>
+        <span class="sep model-only"></span>
+        <div class="tgroup model-only t-overflow-1">
+          <button class="tb" data-act="group" title="Group (Ctrl+G)"><i data-icon="group"></i><span>Group</span></button>
+          <button class="tb" data-act="ungroup" title="Ungroup (Ctrl+Shift+G) / unmerge (Ctrl+N)"><i data-icon="ungroup"></i><span>Ungroup</span></button>
+          <button class="tb" data-act="merge" title="Merge into one solid and cut holes (Ctrl+U)"><i data-icon="merge"></i><span>Merge</span></button>
+        </div>
+        <span class="sep model-only t-overflow-1"></span>
+        <div class="tgroup model-only t-overflow-2">
+          <button class="tb" data-act="duplicate" title="Duplicate (Ctrl+Shift+D)" aria-label="Duplicate"><i data-icon="copy"></i></button>
+          <button class="tb" data-act="mirror" title="Mirror" aria-label="Mirror"><i data-icon="mirror"></i></button>
+          <button class="tb" data-act="delete" title="Delete (Del)" aria-label="Delete"><i data-icon="trash"></i></button>
+        </div>
+        <span class="sep model-only t-overflow-2"></span>
+        <div class="tgroup model-only">
+          <button class="tb" data-act="explorer" id="explorerBtn" title="Explorer"><i data-icon="tree"></i><span>Explorer</span></button>
+          <button class="tb" data-act="multi" id="multiBtn" title="Select several"><i data-icon="multi"></i><span>Multi</span></button>
+          <label class="snap" title="Snap grid">
+            <i data-icon="magnet"></i>
+            <select id="snapSel" aria-label="Snap grid">
+              <option value="0">Off</option>
+              <option value="0.1">0.1 mm</option>
+              <option value="0.5">0.5 mm</option>
+              <option value="1" selected>1 mm</option>
+              <option value="2">2 mm</option>
+              <option value="5">5 mm</option>
+              <option value="10">10 mm</option>
+            </select>
+          </label>
+        </div>
+        <button class="tb model-only more-tools-btn" id="moreToolsBtn" type="button" title="More tools" aria-label="More tools" aria-haspopup="true"><i data-icon="menu"></i><span>More</span></button>
+        <div class="tgroup slice-only">
+          <button class="tb" data-sact="drop" title="Drop model onto the build plate"><i data-icon="floor"></i><span>Drop to plate</span></button>
+          <button class="tb" data-sact="center" title="Center model on the build plate"><i data-icon="fit"></i><span>Center</span></button>
+          <button class="tb" data-sact="togglePanel" id="slicerPanelToggle" title="Show or hide print settings"><i data-icon="gear"></i><span>Settings</span></button>
+        </div>
+      </div>
     </div>
-    <div class="ws-tabs" id="wsTabs" role="tablist" aria-label="Workspace">
-      <button data-ws="model" class="on" role="tab" aria-selected="true"><i data-icon="cube"></i><span>Modeling</span></button>
-      <button data-ws="slice" role="tab" aria-selected="false"><i data-icon="layers"></i><span>Slicer</span></button>
+
+    <div class="ws-main" id="wsMain">
+      <aside class="side" id="side" aria-label="Shape library and explorer">
+        <div class="tabs">
+          <button data-tab="shapes" class="on">Shapes</button>
+          <button data-tab="explorer">Explorer</button>
+          <button class="side-col-btn" id="sideCollapseBtn" type="button" title="Collapse panel" aria-label="Collapse left panel"><i data-icon="minus"></i></button>
+        </div>
+        <div class="palette" id="palette"></div>
+        <div class="tree hidden" id="explorer"></div>
+        <div class="pane-resizer left-resizer" id="leftResizer" title="Drag to resize panel"></div>
+      </aside>
+
+      <div class="vp-wrap" id="vpWrap">
+        <div id="viewport"></div>
+        <button class="expand-tab left-expand hidden" id="sideExpandBtn" type="button" title="Show Shapes & Explorer" aria-label="Show Shapes and Explorer"><i data-icon="cube"></i><span>Shapes</span></button>
+        <div id="dimLabel" class="dim-label hidden"></div>
+        <div id="dimTags"></div>
+        <div class="slicer-vslider hidden" id="slicerSlider"></div>
+        <div class="slicer-bar hidden" id="slicerBar"></div>
+        <div class="viewcube-wrap">
+          <div class="viewcube" id="viewCube" title="Click a side to look from there. Drag to turn the view."><div class="vc-cube"></div></div>
+          <div class="dim-toggle" id="dimToggle"><button data-dim="3d" class="on">3D</button><button data-dim="2d">2D</button></div>
+        </div>
+        <div class="viewbar">
+          <button data-view="home" title="Home view" aria-label="Home view"><i data-icon="home"></i></button>
+          <button data-view="fit" title="Zoom to fit" aria-label="Zoom to fit"><i data-icon="fit"></i></button>
+          <button data-view="top" title="Top view" aria-label="Top view"><i data-icon="top"></i></button>
+          <button data-view="front" title="Front view" aria-label="Front view"><i data-icon="front"></i></button>
+          <button data-view="measure" title="Measure (click two points)" aria-label="Measure"><i data-icon="ruler"></i></button>
+          <button data-view="scene" title="Scene and lighting" aria-label="Scene and lighting"><i data-icon="sun"></i></button>
+          <button data-view="in" title="Zoom in" aria-label="Zoom in"><i data-icon="plus"></i></button>
+          <button data-view="out" title="Zoom out" aria-label="Zoom out"><i data-icon="minus"></i></button>
+        </div>
+      </div>
+
+      <div class="right-pane" id="rightPane">
+        <div class="pane-resizer right-resizer" id="rightResizer" title="Drag to resize panel"></div>
+        <section class="inspector hidden" id="inspector" aria-label="Properties"></section>
+        <aside class="side slicer-side hidden" id="slicerSide" aria-label="Print Slicer settings"></aside>
+      </div>
     </div>
-    <button class="tb primary model-only" data-act="export"><i data-icon="download"></i><span>Export</span></button>
-    <button class="tb primary slice-only" id="topGcodeBtn" data-sact="save"><i data-icon="download"></i><span>Save G-code</span></button>
-  </header>
 
-  <aside class="side" id="side">
-    <div class="tabs"><button data-tab="shapes" class="on">Shapes</button><button data-tab="explorer">Explorer</button></div>
-    <div class="palette" id="palette"></div>
-    <div class="tree hidden" id="explorer"></div>
-  </aside>
-
-  <aside class="side slicer-side hidden" id="slicerSide"></aside>
-  <div class="slicer-vslider hidden" id="slicerSlider"></div>
-  <div class="slicer-bar hidden" id="slicerBar"></div>
-  <div id="dimTags"></div>
-
-  <section class="inspector hidden" id="inspector"></section>
-
-  <div class="viewcube-wrap">
-    <div class="viewcube" id="viewCube" title="Click a side to look from there. Drag to turn the view."><div class="vc-cube"></div></div>
-    <div class="dim-toggle" id="dimToggle"><button data-dim="3d" class="on">3D</button><button data-dim="2d">2D</button></div>
+    <footer class="status-bar" id="statusBar" role="status">
+      <span class="sb-hint" id="sbHint">Ready · Select a shape or drag one from the library</span>
+      <span class="sb-meta">
+        <span id="sbSel">No selection</span>
+        <span class="sb-dot">·</span>
+        <span id="sbSnap">Snap 1 mm</span>
+        <span class="sb-dot">·</span>
+        <span id="sbUnits">mm</span>
+        <button type="button" class="sb-diag" id="sbDiagBtn" title="Toggle performance diagnostics">Diagnostics</button>
+        <span id="fps" class="fps hidden" title="Frames per second">– FPS</span>
+      </span>
+    </footer>
   </div>
-  <div class="viewbar">
-    <button data-view="home" title="Home view"><i data-icon="home"></i></button>
-    <button data-view="fit" title="Zoom to fit"><i data-icon="fit"></i></button>
-    <button data-view="top" title="Top view"><i data-icon="top"></i></button>
-    <button data-view="front" title="Front view"><i data-icon="front"></i></button>
-    <button data-view="measure" title="Measure (click two points)"><i data-icon="ruler"></i></button>
-    <button data-view="scene" title="Scene and lighting"><i data-icon="sun"></i></button>
-    <button data-view="in" title="Zoom in"><i data-icon="plus"></i></button>
-    <button data-view="out" title="Zoom out"><i data-icon="minus"></i></button>
+
+  <div class="popover hidden" id="moreToolsPop">
+    <button data-act="group"><i data-icon="group"></i>Group <kbd>Ctrl+G</kbd></button>
+    <button data-act="ungroup"><i data-icon="ungroup"></i>Ungroup <kbd>Ctrl+Shift+G</kbd></button>
+    <button data-act="merge"><i data-icon="merge"></i>Merge <kbd>Ctrl+U</kbd></button>
+    <button data-act="duplicate"><i data-icon="copy"></i>Duplicate <kbd>Ctrl+Shift+D</kbd></button>
+    <button data-act="mirror"><i data-icon="mirror"></i>Mirror</button>
+    <button data-act="delete"><i data-icon="trash"></i>Delete <kbd>Del</kbd></button>
   </div>
 
   <div class="popover scene-pop hidden" id="scenePop"><h4>Scene</h4><div class="scene-grid"></div></div>
@@ -134,6 +185,16 @@
   </div>
 
   <div class="modal hidden" id="modal"><div class="card" id="modalCard"></div></div>
+  <div id="webglRecovery" class="webgl-recovery hidden" role="alert">
+    <div class="wr-card">
+      <h2 id="wrTitle">3D view paused</h2>
+      <p id="wrMsg">The graphics view stopped responding. Your design is still safe in memory.</p>
+      <div class="wr-btns">
+        <button id="wrRetry" class="primary">Reload 3D view</button>
+        <button id="wrBackup">Download project backup</button>
+      </div>
+    </div>
+  </div>
   <div class="toast hidden" id="toast"></div>
 
   <input type="file" id="importInput" accept=".stl,.obj,.glb,.gltf,.ply,.3mf" hidden />
