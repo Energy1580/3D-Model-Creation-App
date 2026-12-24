@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <link rel="icon" type="image/png" href="favicon.png" />
   <title>User Friendly 3D Model Creation</title>
-  <script type="module" crossorigin src="./assets/index-C4rYBa5V.js"></script>
+  <script type="module" crossorigin src="./assets/index-C63jS1nR.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-BLXQ4ufn.js">
   <link rel="modulepreload" crossorigin href="./assets/engine-DKsG1B0i.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-DZb-WI5y.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-CWt2ebzB.css">
 </head>
 <body>
   <div id="boot" aria-label="Loading">
@@ -45,6 +45,7 @@
         <button data-ws="slice" role="tab" aria-selected="false"><i data-icon="layers"></i><span>Slicer</span></button>
       </div>
       <div class="hdr-right">
+        <button class="tb model-only" data-act="import" title="Import a 3D model (GLB, OBJ, STL, 3MF, PLY or ZIP)" aria-label="Import 3D model"><i data-icon="upload"></i><span>Import</span></button>
         <button class="tb primary model-only" data-act="export" aria-label="Export model"><i data-icon="download"></i><span>Export</span></button>
         <button class="tb primary slice-only" id="topGcodeBtn" data-sact="save" aria-label="Save G-code"><i data-icon="download"></i><span>Save G-code</span></button>
       </div>
@@ -202,7 +203,7 @@
   <div class="toast hidden" id="toast"></div>
 
   <input type="file" id="importInput" accept=".stl,.obj,.glb,.gltf,.ply,.3mf,.zip,.mtl,.bin,.jpg,.jpeg,.png,.webp" multiple hidden />
-  <input type="file" id="texInput" accept="image/png,image/jpeg,image/webp,image/bmp" hidden />
+  <input type="file" id="texInput" accept="image/png,image/jpeg,image/webp,image/bmp" multiple hidden />
   <input type="file" id="openInput" accept=".json,.3dproj" hidden />
 
 </body>
