@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <link rel="icon" type="image/png" href="favicon.png" />
   <title>User Friendly 3D Model Creation</title>
-  <script type="module" crossorigin src="./assets/index-BCrfR3Lp.js"></script>
+  <script type="module" crossorigin src="./assets/index-C4rYBa5V.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-BLXQ4ufn.js">
-  <link rel="modulepreload" crossorigin href="./assets/engine-Bqw3W32X.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-icJzX_V3.css">
+  <link rel="modulepreload" crossorigin href="./assets/engine-DKsG1B0i.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-DZb-WI5y.css">
 </head>
 <body>
   <div id="boot" aria-label="Loading">
@@ -102,12 +102,16 @@
 
     <div class="ws-main" id="wsMain">
       <aside class="side" id="side" aria-label="Shape library and explorer">
-        <div class="tabs">
-          <button data-tab="shapes" class="on">Shapes</button>
-          <button data-tab="explorer">Explorer</button>
+        <div class="side-head">
+          <div class="tabs">
+            <button data-tab="shapes" class="on">Shapes</button>
+            <button data-tab="components">Components</button>
+            <button data-tab="explorer">Explorer</button>
+          </div>
           <button class="side-col-btn" id="sideCollapseBtn" type="button" title="Collapse panel" aria-label="Collapse left panel"><i data-icon="minus"></i></button>
         </div>
         <div class="palette" id="palette"></div>
+        <div class="palette hidden" id="compLib"></div>
         <div class="tree hidden" id="explorer"></div>
         <div class="pane-resizer left-resizer" id="leftResizer" title="Drag to resize panel"></div>
       </aside>
@@ -197,7 +201,8 @@
   </div>
   <div class="toast hidden" id="toast"></div>
 
-  <input type="file" id="importInput" accept=".stl,.obj,.glb,.gltf,.ply,.3mf" hidden />
+  <input type="file" id="importInput" accept=".stl,.obj,.glb,.gltf,.ply,.3mf,.zip,.mtl,.bin,.jpg,.jpeg,.png,.webp" multiple hidden />
+  <input type="file" id="texInput" accept="image/png,image/jpeg,image/webp,image/bmp" hidden />
   <input type="file" id="openInput" accept=".json,.3dproj" hidden />
 
 </body>
