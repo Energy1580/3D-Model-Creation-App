@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <link rel="icon" type="image/png" href="favicon.png" />
   <title>User Friendly 3D Model Creation</title>
-  <script type="module" crossorigin src="./assets/index-C0_Sm41M.js"></script>
+  <script type="module" crossorigin src="./assets/index-stdCRI4B.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-BLXQ4ufn.js">
   <link rel="modulepreload" crossorigin href="./assets/engine-DKsG1B0i.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-CWt2ebzB.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-UMvEExx-.css">
 </head>
 <body>
   <div id="boot" aria-label="Loading">
@@ -66,12 +66,14 @@
         <span class="sep model-only"></span>
         <div class="tgroup model-only t-overflow-1">
           <button class="tb" data-act="group" title="Group (Ctrl+G)"><i data-icon="group"></i><span>Group</span></button>
-          <button class="tb" data-act="ungroup" title="Ungroup (Ctrl+Shift+G) / unmerge (Ctrl+N)"><i data-icon="ungroup"></i><span>Ungroup</span></button>
+          <button class="tb" data-act="ungroup" title="Ungroup (Ctrl+Shift+G)"><i data-icon="ungroup"></i><span>Ungroup</span></button>
           <button class="tb" data-act="merge" title="Merge into one solid and cut holes (Ctrl+U)"><i data-icon="merge"></i><span>Merge</span></button>
+          <button class="tb hidden" data-act="unmerge" title="Split a merged object back into its shapes (Ctrl+Shift+U)"><i data-icon="unmerge"></i><span>Unmerge</span></button>
         </div>
         <span class="sep model-only t-overflow-1"></span>
         <div class="tgroup model-only t-overflow-2">
           <button class="tb" data-act="duplicate" title="Duplicate (Ctrl+Shift+D)" aria-label="Duplicate"><i data-icon="copy"></i></button>
+          <button class="tb" data-act="align" title="Align or center on another object (L)"><i data-icon="align"></i><span>Align</span></button>
           <button class="tb" data-act="mirror" title="Mirror" aria-label="Mirror"><i data-icon="mirror"></i></button>
           <button class="tb" data-act="delete" title="Delete (Del)" aria-label="Delete"><i data-icon="trash"></i></button>
         </div>
@@ -122,6 +124,7 @@
         <button class="expand-tab left-expand hidden" id="sideExpandBtn" type="button" title="Show Shapes & Explorer" aria-label="Show Shapes and Explorer"><i data-icon="cube"></i><span>Shapes</span></button>
         <div id="dimLabel" class="dim-label hidden"></div>
         <div id="dimTags"></div>
+        <div class="align-bar hidden" id="alignBar"></div>
         <div class="slicer-vslider hidden" id="slicerSlider"></div>
         <div class="slicer-bar hidden" id="slicerBar"></div>
         <div class="viewcube-wrap">
@@ -165,7 +168,9 @@
     <button data-act="group"><i data-icon="group"></i>Group <kbd>Ctrl+G</kbd></button>
     <button data-act="ungroup"><i data-icon="ungroup"></i>Ungroup <kbd>Ctrl+Shift+G</kbd></button>
     <button data-act="merge"><i data-icon="merge"></i>Merge <kbd>Ctrl+U</kbd></button>
+    <button data-act="unmerge" class="hidden"><i data-icon="unmerge"></i>Unmerge <kbd>Ctrl+Shift+U</kbd></button>
     <button data-act="duplicate"><i data-icon="copy"></i>Duplicate <kbd>Ctrl+Shift+D</kbd></button>
+    <button data-act="align"><i data-icon="align"></i>Align <kbd>L</kbd></button>
     <button data-act="mirror"><i data-icon="mirror"></i>Mirror</button>
     <button data-act="delete"><i data-icon="trash"></i>Delete <kbd>Del</kbd></button>
   </div>
